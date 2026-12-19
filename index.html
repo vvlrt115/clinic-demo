@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Черновик сайта клиники</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Пример сайта для частной клиники: услуги, специалисты, контакты и запись.">
+<link rel="icon" href="assets/favicon.svg">
+<meta property="og:title" content="Черновик сайта для вашей клиники">
+<meta property="og:description" content="Пример сайта: услуги, специалисты, контакты и запись.">
+<meta property="og:image" content="https://vvlrt115.github.io/clinic-demo/assets/og.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@300;400;500;600&display=swap">
+<style>
+/* Plan: light editorial clinic page. Porcelain ground, deep teal ink, one jade accent, thin display type, pill controls, soft 22px panels. */
+:root{--bg:#EEF2EF;--surface:#FFFFFF;--ink:#10292B;--muted:#607475;--line:#D3DEDA;--accent:#1C7C68;--deep:#0E4F43;--tint:#DDEBE5;--r:22px;--mono:"JetBrains Mono",ui-monospace,monospace;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Onest",system-ui,sans-serif;padding-bottom:78px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding-left:18px;padding-right:18px}
+.sec{padding-top:52px;padding-bottom:52px}
+h2{font-size:clamp(30px,4.6vw,48px);line-height:1.06;letter-spacing:-.03em;font-weight:400;margin:0 0 12px}
+.lead{color:var(--muted);margin:0 0 28px;max-width:56ch}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+@media (min-width:900px){body{padding-bottom:0}.sec{padding-top:88px;padding-bottom:88px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.ribbon{background:var(--ink);color:#EAF2EF;font-size:13px;line-height:1.4;padding:8px 0}
+.panel{position:relative;margin:10px;border-radius:var(--r);background:linear-gradient(160deg,#F8FAF8 0%,#E6EEEA 100%);overflow:hidden;min-height:640px;display:flex;flex-direction:column}
+.halo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.nav{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px}
+.brand{font-weight:500;font-size:17px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;min-width:0}
+.brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mark{width:30px;height:30px;border-radius:10px;background:var(--accent);flex:none;position:relative}
+.mark::before,.mark::after{content:"";position:absolute;background:#fff;border-radius:2px}
+.mark::before{left:14px;top:8px;width:2px;height:14px}
+.mark::after{left:8px;top:14px;width:14px;height:2px}
+.links{display:none;gap:26px;font-size:15px;color:var(--muted)}
+.links a{transition:color .2s}
+.links a:hover{color:var(--ink)}
+.cta-nav{font-family:var(--mono);font-size:13px;background:var(--surface);border-radius:999px;padding:9px 14px;white-space:nowrap;box-shadow:0 1px 0 rgba(16,41,43,.06);transition:background .2s,color .2s}
+.cta-nav:hover{background:var(--ink);color:#fff}
+.hero{position:relative;margin-top:auto;padding:28px 18px 26px}
+.kicker{font:400 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 18px;animation:rise .9s .1s var(--ease) both}
+.hero h1{font-size:clamp(46px,13vw,168px);line-height:.92;letter-spacing:-.05em;font-weight:300;margin:0;overflow-wrap:anywhere}
+.hero h1.long{font-size:clamp(38px,8.6vw,112px);line-height:.96}
+.tag{display:block;font:400 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.hero h1 .w{display:inline-block;animation:word .9s var(--ease) both;animation-delay:calc(var(--i)*90ms + .15s)}
+.sub{margin:22px 0 0;color:var(--muted);max-width:44ch;font-size:17px;animation:rise .9s .6s var(--ease) both}
+.ctas{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;animation:rise .9s .75s var(--ease) both}
+.cta-hero{display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:#fff;font-weight:500;font-size:16px;padding:8px 8px 8px 22px;border-radius:999px;transition:background .25s,transform .1s}
+.cta-hero:hover{background:var(--deep)}
+.cta-hero:active{transform:scale(.98)}
+.cta-hero i{width:38px;height:38px;border-radius:50%;background:#fff;position:relative;flex:none;transition:transform .3s var(--ease)}
+.cta-hero i::before{content:"";position:absolute;left:13px;top:13px;width:10px;height:10px;border-top:2px solid var(--deep);border-right:2px solid var(--deep)}
+.cta-hero:hover i{transform:rotate(45deg)}
+.link-prices{font-weight:500;padding:14px 20px;border-radius:999px;background:var(--surface);transition:background .2s,color .2s}
+.link-prices:hover{background:var(--ink);color:#fff}
+@keyframes word{from{opacity:0;transform:translateY(.6em)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (min-width:900px){.links{display:flex}.panel{min-height:min(760px,92vh);margin:14px}.nav{padding:22px 34px}.hero{padding:40px 34px 44px}}
+</style>
+<div class="ribbon"><div class="wrap">Черновик сайта: <span data-f="name">Ваша клиника</span>. Фото и тексты показаны для примера.</div></div>
+<div class="panel" id="top">
+  <canvas class="halo" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="brand" href="#top" data-go="top"><i class="mark" aria-hidden="true"></i><span data-f="name">Ваша клиника</span></a>
+    <nav class="links" aria-label="Разделы">
+      <a href="#services" data-go="services">Услуги</a>
+      <a href="#team" data-go="team">Команда</a>
+      <a href="#contacts" data-go="contacts">Контакты</a>
+    </nav>
+    <a class="cta-nav" data-book data-f="phone-or-contacts" href="#contacts">Контакты</a>
+  </header>
+  <section class="hero">
+    <p class="kicker" data-f="kicker">Стоматология</p>
+    <h1 data-f="headline">Ваша клиника</h1>
+    <p class="sub" data-f="sub">Лечение зубов, гигиена, имплантация и исправление прикуса. Запись по телефону или в мессенджере.</p>
+    <div class="ctas">
+      <a class="cta-hero" data-book href="#contacts">Записаться<i aria-hidden="true"></i></a>
+      <a class="link-prices" href="#services" data-go="services">Услуги и цены</a>
+    </div>
+  </section>
+</div>
+
+<main>
+
+<style>
+.media{position:relative;margin:0 10px;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--tint)}
+.media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.86);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--ink)}
+.js .media.rv{opacity:1;transform:none;clip-path:inset(7% 9% round 22px);transition:clip-path 1.3s var(--ease)}
+.js .media.rv.in{clip-path:inset(0 round 22px)}
+.ticker{overflow:hidden;white-space:nowrap;padding:26px 0;border-bottom:1px solid var(--line)}
+.ticker div{display:inline-block;animation:tick 40s linear infinite;font-size:clamp(26px,5vw,56px);font-weight:300;letter-spacing:-.03em}
+.ticker span{margin:0 .45em}
+.ticker em{font-style:normal;color:var(--accent)}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (min-width:900px){.media{margin:0 14px;aspect-ratio:21/9}}
+</style>
+<figure class="media rv">
+  <img data-f="heroimg" src="assets/hero-dental.jpg" alt="Кабинет клиники, фото для примера" width="1400" height="1050">
+  <video data-f="herovid" src="assets/hero.mp4" poster="assets/hero-dental.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+  <figcaption>Здесь будет видео или фото вашего кабинета</figcaption>
+</figure>
+<div class="ticker" aria-hidden="true"><div data-f="ticker"></div></div>
+
+<style>
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:34px}
+.num{background:var(--surface);border-radius:var(--r);padding:22px}
+.num b{display:block;font-weight:300;font-size:clamp(52px,11vw,104px);line-height:1;letter-spacing:-.05em}
+.num span{display:block;margin-top:10px;color:var(--muted);font-size:15px}
+.src{margin:-20px 0 34px;font-size:13px;color:var(--muted)}
+.src a{color:var(--deep);border-bottom:1px solid currentColor}
+.say{font-size:clamp(26px,4.4vw,46px);line-height:1.18;letter-spacing:-.025em;font-weight:400;margin:0;max-width:22ch}
+.say .w{color:#B4C4BF;transition:color .35s}
+.say .w.on{color:var(--ink)}
+@media (min-width:900px){.proof{display:grid;grid-template-columns:420px 1fr;gap:64px;align-items:start}.nums{margin-bottom:20px}.src{margin:0}.say{max-width:20ch}}
+</style>
+<section class="wrap sec proof">
+  <div data-f="ratingbox" hidden>
+    <div class="nums">
+      <div class="num rv"><b data-f="rating">4,9</b><span>рейтинг в Google Maps</span></div>
+      <div class="num rv"><b data-f="count">120</b><span>отзывов пациентов</span></div>
+    </div>
+    <p class="src">Данные Google Maps на 19 декабря 2026 года. <a data-f="mapslink" href="https://www.google.com/maps" target="_blank" rel="noreferrer">Открыть отзывы</a></p>
+  </div>
+  <p class="say" data-f="say">Сначала осмотр и понятный план.</p>
+</section>
+
+<style>
+.shead{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.shead h2{margin:0}
+.arrows{display:none;gap:8px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:0;background:var(--surface);color:var(--ink);font:500 18px/1 inherit;cursor:pointer;transition:background .2s,color .2s}
+.arrows button:hover{background:var(--ink);color:#fff}
+.cards{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 10px;scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.card{position:relative;flex:0 0 78%;min-width:0;max-width:340px;height:380px;border-radius:var(--r);overflow:hidden;scroll-snap-align:start;padding:22px;display:flex;flex-direction:column;justify-content:space-between;background:var(--surface)}
+.card i{font:400 13px/1 var(--mono);font-style:normal;opacity:.7}
+.card h3{margin:14px 0 0;font-size:24px;line-height:1.12;letter-spacing:-.02em;font-weight:400}
+.card p{margin:0;font-size:15px;max-width:26ch}
+.card.c1{background:var(--deep);color:#fff}
+.card.c3{background:var(--tint)}
+.card.ph{color:#fff;background:var(--ink)}
+.card.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.card.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,41,43,.55) 0%,rgba(16,41,43,.05) 45%,rgba(16,41,43,.8) 100%)}
+.card.ph>*:not(img){position:relative;z-index:1}
+.card:hover img{transform:scale(1.06)}
+.note{margin:18px 0 0;font-family:var(--mono);font-size:13px;color:var(--muted)}
+@media (min-width:900px){.arrows{display:flex}.card{flex-basis:300px}}
+</style>
+<section id="services" class="wrap sec">
+  <div class="shead">
+    <div><span class="tag">01 / Услуги</span><h2 class="rv">Услуги и цены</h2></div>
+    <div class="arrows"><button type="button" data-dir="-1" aria-label="Назад">&larr;</button><button type="button" data-dir="1" aria-label="Вперёд">&rarr;</button></div>
+  </div>
+  <div class="cards" data-f="services" tabindex="0" aria-label="Услуги клиники"></div>
+  <p class="note">Цены подставим из вашего прайса.</p>
+</section>
+
+<style>
+.team{display:grid;gap:10px}
+.person{background:var(--surface);border-radius:var(--r);padding:22px;display:flex;align-items:center;gap:16px}
+.ava{width:64px;height:64px;border-radius:50%;background:var(--tint);position:relative;overflow:hidden;flex:none}
+.ava::before{content:"";position:absolute;left:22px;top:13px;width:20px;height:20px;border-radius:50%;background:#B4D0C6}
+.ava::after{content:"";position:absolute;left:10px;top:38px;width:44px;height:40px;border-radius:22px;background:#B4D0C6}
+.person b{display:block;font-weight:500}
+.person span{color:var(--muted);font-size:15px}
+@media (min-width:900px){.team{grid-template-columns:repeat(3,1fr)}.person{flex-direction:column;align-items:flex-start;padding:28px}}
+</style>
+<section id="team" class="wrap sec">
+  <span class="tag">02 / Команда</span>
+  <h2 class="rv" data-f="teamtitle">Наши врачи</h2>
+  <p class="lead rv">Сюда добавим фото, стаж и специализацию каждого.</p>
+  <div class="team">
+    <div class="person rv"><div class="ava"></div><div><b data-f="teamslot">Имя врача</b><span>Специализация, стаж</span></div></div>
+    <div class="person rv"><div class="ava"></div><div><b data-f="teamslot">Имя врача</b><span>Специализация, стаж</span></div></div>
+    <div class="person rv"><div class="ava"></div><div><b data-f="teamslot">Имя врача</b><span>Специализация, стаж</span></div></div>
+  </div>
+</section>
+
+<style>
+.contact{display:grid;gap:10px;margin-top:24px}
+.box{background:var(--surface);border-radius:var(--r);padding:26px}
+.box dl{margin:0 0 22px;display:grid;gap:16px}
+.box dt{font-size:13px;color:var(--muted)}
+.box dd{margin:0;font-weight:500;font-size:18px}
+.box dd.mono{font-family:var(--mono);font-weight:400}
+.cta-contact{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:999px;padding:17px 22px;font-weight:500;transition:background .25s}
+.cta-contact:hover{background:var(--deep)}
+.cta-contact span{font-family:var(--mono);font-weight:400;font-size:13px;opacity:.85}
+.link-route{display:inline-block;margin-top:18px;font-weight:500;border-bottom:1.5px solid var(--line);padding-bottom:2px;transition:border-color .2s}
+.link-route:hover{border-color:var(--ink)}
+.place{border-radius:var(--r);overflow:hidden;min-height:260px;background:var(--tint);position:relative}
+.place img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.foot{margin-top:10px;padding-top:26px;padding-bottom:36px;color:var(--muted);font-size:14px;display:grid;gap:6px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px;background:rgba(238,242,239,.94);z-index:20;transition:transform .4s var(--ease)}
+.js .bar{transform:translateY(110%)}
+.js .bar.on{transform:none}
+.cta-bar{display:block;text-align:center;background:var(--accent);color:#fff;font-weight:500;font-size:17px;padding:15px;border-radius:999px}
+.cta-bar:active{transform:translateY(1px)}
+@media (min-width:900px){.contact{grid-template-columns:400px 1fr}.bar{display:none}}
+</style>
+<section id="contacts" class="wrap sec">
+  <span class="tag">03 / Контакты</span>
+  <h2 class="rv">Контакты</h2>
+  <div class="contact">
+    <div class="box rv">
+      <dl>
+        <div data-f="placebox" hidden><dt>Адрес</dt><dd data-f="place"></dd></div>
+        <div data-f="phonebox" hidden><dt>Телефон</dt><dd class="mono" data-f="phone"></dd></div>
+        <div><dt>Часы работы</dt><dd>Добавим ваш график</dd></div>
+      </dl>
+      <a class="cta-contact" data-book href="#contacts">Записаться<span data-f="phone"></span></a>
+      <a class="link-route" data-f="mapslink" href="https://www.google.com/maps" target="_blank" rel="noreferrer">Показать на карте</a>
+    </div>
+    <div class="place rv"><img src="assets/reception.jpg" alt="Зона ожидания, фото для примера" loading="lazy"></div>
+  </div>
+</section>
+
+<style>
+.call{margin:10px;border-radius:var(--r);background:var(--ink);color:#EAF2EF;padding:34px 22px 30px;overflow:hidden}
+.call .tag{color:#9DB5AE}
+.call a.big{display:block;font-size:clamp(30px,8.6vw,128px);font-weight:300;letter-spacing:-.05em;line-height:1;margin:6px 0 24px;white-space:nowrap;transition:color .3s}
+.call a.big:hover{color:#8FD3BF}
+.call p{margin:0;color:#9DB5AE;max-width:44ch}
+@media (min-width:900px){.call{margin:14px;padding:56px 44px 46px}}
+</style>
+<section class="call rv"><span class="tag">Запись</span><a class="big" data-book data-f="bigphone" href="#contacts">Записаться</a><p>Позвоните или напишите в мессенджер. Администратор подберёт время.</p></section>
+
+</main>
+
+<footer class="wrap foot">
+  <span data-f="name">Ваша клиника</span>
+  <span>Номер лицензии клиники укажем здесь после согласования.</span>
+  <span>Это черновик. Сайт ещё не опубликован от имени клиники.</span>
+</footer>
+
+<div class="bar"><a class="cta-bar" data-book href="#contacts">Записаться</a></div>
+
+<script>
+// Clinics: the code after # (or ?c=) picks one. Fields: name, city, phone, kind (d dental, c cosmetology), address, Google Maps rating, review count.
+// Ratings and counts were read from Google Maps cards on 19 Dec 2026; a rating below 4.3 is left out.
+const CLINICS = {
+  "dentcare": ["DentCare", "Ташкент", "+998 98 177 87 67", "d", "", "4,9", 146],
+  "denta": ["DENTA", "Ташкент", "+998 90 024 04 20", "d", "", "4,9", 249],
+  "smile-dental": ["Smile Dental Clinic", "Ташкент", "+998 90 174 65 29", "d", "", "4,7", 183],
+  "surat-stom": ["SUR'AT STOM", "Ташкент", "+998 95 633 36 66", "d", "", "4,9", 95],
+  "studio-dent": ["Studio dent", "Ташкент", "+998 97 403 31 81", "d", "", "4,3", 61],
+  "eco-cosmetology": ["Eco Cosmetology by Julia", "Ташкент", "+998 90 121 85 14", "c", "жилмассив Госпитальный, 7", "4,9", 78],
+  "stom-24-7": ["Стоматология 24/7", "Ташкент", "+998 97 277 13 13", "d", "", "4,9", 30],
+  "sifatmedical": ["SifatMedical", "Ташкент", "+998 91 627 35 35", "d", "", "4,8", 26],
+  "creo-dent": ["Creo Dent", "Ташкент", "+998 99 307 20 49", "d", "проспект Мирзо Улугбека, 43", "5,0", 23],
+  "32-carats": ["32 Carats", "Ташкент", "+998 97 771 21 71", "d", "", "5,0", 17],
+  "mirakhmedov": ["Mirakhmedov Dental Clinic", "Ташкент", "+998 98 142 99 99", "d", "", "4,6", 11],
+  "lider-stom": ["LIDER-STOM", "Ташкент", "+998 91 314 53 21", "d", "улица Катартал, 13", "5,0", 10],
+  "luma-dent": ["Luma dent", "Алматы", "+7 700 480 1414", "d", "", "4,8", 72],
+  "krasivye-ulybki": ["Клиника Красивых Улыбок", "Алматы", "+7 707 191 0005", "d", "", "4,8", 16],
+  "emirstom": ["EMIRSTOM", "Алматы", "+7 727 329 0993", "d"],
+  "davinci": ["DAVINCI", "Бишкек", "+996 551 035 555", "d", "", "4,8", 58],
+  "stomatologiya-bishkek": ["Стоматология Бишкек", "Бишкек", "+996 709 090 910", "d", "", "5,0", 42],
+  "nochnaya-bishkek": ["Ночная стоматология", "Бишкек", "+996 550 103 103", "d", "", "5,0", 30],
+  "stom-kabinet": ["Стоматологический кабинет", "Бишкек", "+996 557 266 666", "d", "", "4,8", 39],
+  "biodent": ["Biodent", "Бишкек", "+996 312 665 720", "d", "", "4,4", 37],
+  "atlant": ["ATLANT", "Бишкек", "+996 708 165 165", "d"],
+  "tvoya-ulybka": ["Твоя Улыбка", "Бишкек", "+996 555 707 505", "d"],
+  "dentistree": ["DentisTree", "Бишкек", "+996 555 614 242", "d", "", "4,4", 20],
+  "stomatolog-bishkek": ["Стоматолог Бишкек", "Бишкек", "+996 555 250 208", "d", "", "4,9", 21],
+  "nobele-dent": ["Nobele Dent", "Бишкек", "+996 550 903 402", "d", "", "4,3", 20],
+  "perfect-smile": ["Perfect Smile Studio", "Бишкек", "+996 552 006 886", "d", "", "5,0", 11],
+  "dent-star": ["DENT STAR", "Астана", "+7 7172 69 68 03", "d"],
+  "onedent": ["OneDent", "Астана", "+7 7172 21 39 11", "d"],
+  "master-dent-ka": ["Master Dent-Ka", "Астана", "+7 707 221 2582", "d"],
+  "kristall-dent": ["Кристалл Дент", "Астана", "+7 7172 38 20 76", "d"]
+};
+const DEFAULT = ["Ваша клиника", "Ташкент", "", "d"];
+const COPY = {
+  d: {
+    kicker: "Стоматология", sub: "Лечение зубов, гигиена, имплантация и исправление прикуса. Запись по телефону или в мессенджере.", heroimg: "assets/hero-dental.jpg",
+    say: "Приём по записи. Администратор подберёт время, а план лечения и стоимость вы узнаете на первом визите.",
+    teamtitle: "Наши врачи", teamslot: "Имя врача",
+    services: [["Консультация и осмотр", "Осмотр, снимок и план лечения"], ["Лечение кариеса", "Пломбы и восстановление зуба"], ["Профессиональная чистка", "Удаление налёта и камня"], ["Отбеливание", "Безопасное осветление эмали"], ["Имплантация", "Восстановление утраченных зубов"], ["Брекеты и элайнеры", "Исправление прикуса у взрослых и детей"]]
+  },
+  c: {
+    kicker: "Косметология", sub: "Уход за кожей, чистки, пилинги и аппаратные процедуры. Запись по телефону или в мессенджере.", heroimg: "assets/hero-cosmo.jpg",
+    say: "Приём по записи. Администратор подберёт время, а план ухода и стоимость вы узнаете на консультации.",
+    teamtitle: "Наши специалисты", teamslot: "Имя специалиста",
+    services: [["Консультация косметолога", "Осмотр кожи и план ухода"], ["Чистка лица", "Глубокое очищение и уход"], ["Пилинг", "Обновление и выравнивание тона"], ["Биоревитализация", "Увлажнение и восстановление кожи"], ["Лазерная эпиляция", "Курс процедур для гладкой кожи"], ["Уходовые программы", "Подбор ухода под тип кожи"]]
+  }
+};
+const CARD_STYLE = ["c1", "", "ph detail", "c3", "ph reception", ""];
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const has = (k) => Object.prototype.hasOwnProperty.call(CLINICS, k);
+function pickCode() {
+  const q = new URLSearchParams(location.search).get("c");
+  if (q && has(q)) return q;
+  const h = decodeURIComponent(location.hash.replace(/^#/, ""));
+  return has(h) ? h : null;
+}
+function set(key, fn) { document.querySelectorAll('[data-f="' + key + '"]').forEach(fn); }
+function words(el, text) {
+  el.textContent = "";
+  text.split(" ").forEach((w, i) => {
+    const s = document.createElement("span"); s.className = "w"; s.style.setProperty("--i", i); s.textContent = w;
+    el.append(s, " ");
+  });
+}
+function render(code) {
+  const [name, city, phone, kind, address, rating, count] = code ? CLINICS[code] : DEFAULT;
+  const t = COPY[kind];
+  const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(name + " " + city);
+  const book = phone ? "tel:" + phone.replace(/[^+\d]/g, "") : "#contacts";
+  set("name", (e) => e.textContent = name);
+  set("place", (e) => e.textContent = address || "");
+  set("placebox", (e) => e.hidden = !address);
+  set("kicker", (e) => e.textContent = t.kicker);
+  set("sub", (e) => e.textContent = t.sub);
+  set("bigphone", (e) => e.textContent = phone || "Записаться");
+  set("ticker", (e) => {
+    e.textContent = "";
+    for (let k = 0; k < 2; k++) t.services.forEach(([n]) => { const a = document.createElement("span"); a.textContent = n; const m = document.createElement("em"); m.textContent = "✳"; e.append(a, m); });
+  });
+  set("phone", (e) => e.textContent = phone);
+  set("phonebox", (e) => e.hidden = !phone);
+  set("phone-or-contacts", (e) => e.textContent = phone || "Контакты");
+  set("mapslink", (e) => e.href = maps);
+  set("heroimg", (e) => e.src = t.heroimg);
+  set("teamtitle", (e) => e.textContent = t.teamtitle);
+  set("teamslot", (e) => e.textContent = t.teamslot);
+  set("headline", (e) => { words(e, name); e.classList.toggle("long", name.length > 12); });
+  set("say", (e) => words(e, t.say));
+  set("ratingbox", (e) => e.hidden = !rating);
+  set("rating", (e) => e.textContent = rating || "");
+  set("count", (e) => e.textContent = count || "");
+  // Hero video: the dental room only, and never when the viewer asked for less motion.
+  set("herovid", (v) => {
+    const on = kind === "d" && !calm;
+    v.hidden = !on;
+    if (on) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } else { v.pause(); }
+  });
+  set("services", (box) => {
+    box.textContent = "";
+    t.services.forEach(([n, d], i) => {
+      const st = CARD_STYLE[i % CARD_STYLE.length].split(" ");
+      const a = document.createElement("article"); a.className = "card " + st[0];
+      if (st[0] === "ph") { const im = document.createElement("img"); im.src = "assets/" + st[1] + ".jpg"; im.alt = ""; im.loading = "lazy"; a.append(im); }
+      const top = document.createElement("div");
+      const no = document.createElement("i"); no.textContent = String(i + 1).padStart(2, "0");
+      const h = document.createElement("h3"); h.textContent = n;
+      top.append(no, h);
+      const p = document.createElement("p"); p.textContent = d;
+      a.append(top, p); box.append(a);
+    });
+  });
+  document.querySelectorAll("[data-book]").forEach((a) => a.href = book);
+  document.title = code ? name + ": черновик сайта" : "Черновик сайта клиники";
+}
+
+// Reveal on scroll: blocks rise into place as they enter the screen.
+const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => entries.forEach((en) => {
+  if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+}), { rootMargin: "0px 0px -6% 0px" }) : null;
+function reveal() {
+  if (!io) return;
+  document.documentElement.classList.add("js");
+  document.querySelectorAll(".card, .note").forEach((el) => el.classList.add("rv"));
+  document.querySelectorAll(".rv").forEach((el) => {
+    if (el.dataset.seen) return;
+    el.dataset.seen = "1";
+    const i = Array.prototype.indexOf.call(el.parentNode.children, el);
+    el.style.setProperty("--d", Math.min(i, 4) * 80 + "ms");
+    io.observe(el);
+  });
+  // Safety net: if nothing was revealed, show everything.
+  setTimeout(() => { if (!document.querySelector(".rv.in")) document.querySelectorAll(".rv").forEach((el) => el.classList.add("in")); }, 6000);
+}
+
+// Scroll work: the statement darkens word by word, the booking bar slides in.
+const bar = document.querySelector(".bar");
+function onScroll() {
+  const y = window.scrollY || document.documentElement.scrollTop;
+  bar.classList.toggle("on", y > 320);
+  const say = document.querySelector(".say");
+  const r = say.getBoundingClientRect(), vh = innerHeight;
+  const p = calm ? 1 : Math.max(0, Math.min(1, (vh * 0.86 - r.top) / (r.height + vh * 0.42)));
+  const ws = say.querySelectorAll(".w");
+  ws.forEach((w, i) => w.classList.toggle("on", i < Math.ceil(p * ws.length)));
+}
+addEventListener("scroll", onScroll, { passive: true });
+addEventListener("resize", onScroll);
+
+// Hero: a slow ring of particles, drawn on canvas. One still frame when the viewer asked for less motion.
+(function halo() {
+  const cv = document.querySelector(".halo"), ctx = cv.getContext("2d");
+  const N = innerWidth < 700 ? 1900 : 3400, pts = [];
+  for (let i = 0; i < N; i++) pts.push([Math.random() * 6.2832, Math.random() * 6.2832, (Math.random() - 0.5) * (Math.random() < 0.12 ? 0.5 : 0.1), Math.random()]);
+  let w = 0, h = 0, run = true;
+  function size() {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    w = cv.clientWidth; h = cv.clientHeight; cv.width = w * d; cv.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  function frame(t) {
+    ctx.clearRect(0, 0, w, h);
+    const wide = w > 800, s = (wide ? Math.min(w, h) * 0.5 : w * 0.56), cx = w * (wide ? 0.74 : 0.72), cy = h * (wide ? 0.52 : 0.23);
+    const a = t * 0.00011, b = 1.02 + Math.sin(t * 0.00009) * 0.22, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
+    for (let i = 0; i < N; i++) {
+      const p = pts[i], u = p[0] + t * 0.00004 * (0.4 + p[3]), r = 0.26 + p[2] + Math.sin(u * 3 + t * 0.0004) * 0.035;
+      const q = 1 + r * Math.cos(p[1]), x = q * Math.cos(u), y = r * Math.sin(p[1]), z = q * Math.sin(u);
+      const y2 = y * cb - z * sb, z2 = y * sb + z * cb, x3 = x * ca + z2 * sa, z3 = -x * sa + z2 * ca;
+      const k = 2.8 / (2.8 + z3), al = 0.16 + 0.7 * (1 - (z3 + 1.5) / 3), d = (1 + p[3] * 1.5) * k;
+      ctx.fillStyle = "rgba(28,124,104," + al.toFixed(3) + ")";
+      ctx.fillRect(cx + x3 * s * k, cy + y2 * s * k, d, d);
+    }
+  }
+  function loop(t) { if (run) frame(t); requestAnimationFrame(loop); }
+  size(); addEventListener("resize", size);
+  if (calm) { frame(24000); return; }
+  if ("IntersectionObserver" in window) new IntersectionObserver((e) => { run = e[0].isIntersecting; }).observe(cv);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) run = false; else run = true; });
+  requestAnimationFrame(loop);
+})();
+
+let current = pickCode();
+render(current);
+reveal();
+onScroll();
+addEventListener("hashchange", () => { const c = pickCode(); if (c && c !== current) { current = c; render(c); reveal(); scrollTo(0, 0); onScroll(); } });
+// Section links scroll in place so the clinic code stays in the address.
+document.querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", (ev) => {
+  ev.preventDefault();
+  const el = document.getElementById(a.dataset.go);
+  if (el) el.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+}));
+document.querySelectorAll("[data-book]").forEach((a) => a.addEventListener("click", (ev) => {
+  if (a.getAttribute("href") === "#contacts") { ev.preventDefault(); document.getElementById("contacts").scrollIntoView({ behavior: calm ? "auto" : "smooth" }); }
+}));
+// Service cards: arrow buttons and arrow keys move the row sideways.
+const row = document.querySelector(".cards");
+function slide(dir) { row.scrollBy({ left: dir * 320, behavior: calm ? "auto" : "smooth" }); }
+document.querySelectorAll(".arrows button").forEach((b) => b.addEventListener("click", () => slide(Number(b.dataset.dir))));
+row.addEventListener("keydown", (ev) => { if (ev.key === "ArrowRight") slide(1); if (ev.key === "ArrowLeft") slide(-1); });
+</script>
+</body>
+</html>
