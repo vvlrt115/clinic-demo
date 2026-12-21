@@ -5,79 +5,114 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Черновик сайта клиники</title>
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#10292B">
 <meta name="description" content="Пример сайта для частной клиники: услуги, специалисты, контакты и запись.">
 <link rel="icon" href="assets/favicon.svg">
+<script>document.documentElement.classList.add("js");window.__rt=setTimeout(function(){document.documentElement.classList.add("ready")},1600);</script>
 <meta property="og:title" content="Черновик сайта для вашей клиники">
 <meta property="og:description" content="Пример сайта: услуги, специалисты, контакты и запись.">
 <meta property="og:image" content="https://vvlrt115.github.io/clinic-demo/assets/og.jpg">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500&display=swap">
 <style>
-/* Plan: light editorial clinic page. Porcelain ground, deep teal ink, one jade accent, thin display type, pill controls, soft 22px panels. One typeface; numbers use tabular figures. */
-:root{--bg:#EEF2EF;--surface:#FFFFFF;--ink:#10292B;--muted:#607475;--line:#D3DEDA;--accent:#1C7C68;--deep:#0E4F43;--tint:#DDEBE5;--r:22px;--ease:cubic-bezier(.23,1,.32,1)}
+/* Plan: light editorial clinic page. Porcelain ground, deep teal ink, one jade accent, thin display type, pill controls, soft 22px panels. One typeface; numbers use tabular figures.
+   Type roles: meta 13 (ribbon, labels, captions, sources) · small 15 (descriptions, notes, footer) · body 16 · lead 17→20 (hero line) · title 19→20 (service names, contact values) · h2 · statement · display (clinic name, closing number). Display never passes 96px. */
+:root{--bg:#EEF2EF;--surface:#FFFFFF;--ink:#10292B;--muted:#52676A;--line:#D3DEDA;--accent:#1C7C68;--deep:#0E4F43;--tint:#DDEBE5;--ph-line:#7E9590;--r:22px;--ease:cubic-bezier(.23,1,.32,1);
+  --fs-meta:13px;--fs-small:15px;--fs-body:16px;--fs-lead:17px;--fs-title:19px;--fs-cta:16px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Onest",system-ui,sans-serif;padding-bottom:78px;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs-body)/1.6 "Onest",system-ui,sans-serif;padding-bottom:78px;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img,video{display:block;max-width:100%}
 [hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 ::selection{background:var(--accent);color:#fff}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+[tabindex="-1"]:focus{outline:none}
 h1,h2,h3{text-wrap:balance}
 p{text-wrap:pretty}
 .wrap{max-width:1180px;margin:0 auto;padding-left:18px;padding-right:18px}
 .sec{padding-top:52px;padding-bottom:52px}
 h2{font-size:clamp(30px,4.6vw,48px);line-height:1.06;letter-spacing:-.03em;font-weight:400;margin:0 0 12px}
 .lead{color:var(--muted);margin:0 0 28px;max-width:56ch}
-.js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0s)}
-.js .rv.in{opacity:1;transform:none}
-@media (min-width:900px){body{padding-bottom:0}.sec{padding-top:88px;padding-bottom:88px}}
+@media (min-width:900px){:root{--fs-lead:20px;--fs-title:20px;--fs-cta:17px}body{padding-bottom:0}.sec{padding-top:88px;padding-bottom:88px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-.ribbon{background:var(--ink);color:#EAF2EF;font-size:13px;line-height:1.4;padding:8px 0}
-.panel{position:relative;margin:10px;border-radius:var(--r);background:linear-gradient(160deg,#F8FAF8 0%,#E6EEEA 100%);overflow:hidden;min-height:640px;display:flex;flex-direction:column}
-.halo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-/* On phones the particles fade out before they reach the headline. */
-@media (max-width:899px){.halo{-webkit-mask-image:linear-gradient(to bottom,#000 26%,transparent 58%);mask-image:linear-gradient(to bottom,#000 26%,transparent 58%)}}
-.nav{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px}
-.brand{font-weight:500;font-size:17px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;min-width:0}
-.brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.brand.cut span{display:none}
-.mark{width:30px;height:30px;border-radius:10px;background:var(--accent);flex:none;position:relative}
-.mark::before,.mark::after{content:"";position:absolute;background:#fff;border-radius:2px}
-.mark::before{left:14px;top:8px;width:2px;height:14px}
-.mark::after{left:8px;top:14px;width:14px;height:2px}
-.links{display:none;gap:26px;font-size:15px;color:var(--muted)}
+.ribbon{background:var(--ink);color:#EAF2EF;font-size:var(--fs-meta);line-height:1.45;letter-spacing:.01em;padding:8px 0}
+/* The hero panel is as tall as its content on phones, so name, proof and the call button share the first screen with the cabinet photo. */
+.panel{position:relative;margin:10px;border-radius:var(--r);background:linear-gradient(160deg,#F8FAF8 0%,#E6EEEA 100%);overflow:hidden;display:flex;flex-direction:column}
+.halo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+.nav,.hero{position:relative;width:100%;max-width:1180px;margin-left:auto;margin-right:auto;padding-left:18px;padding-right:18px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+.brand{font-weight:500;font-size:15px;line-height:1.2;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;min-width:0;min-height:44px}
+.brand span{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.mark{width:32px;height:32px;border-radius:10px;border:1.5px dashed var(--ph-line);color:var(--accent);flex:none;display:grid;place-items:center;font-style:normal;font-size:15px;font-weight:500;line-height:1}
+@media (min-width:480px){.brand{font-size:17px}}
+.links{display:none;gap:26px;font-size:var(--fs-small);color:var(--muted)}
 .links a{transition:color .2s}
 .links a:hover{color:var(--ink)}
-.cta-nav{font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;background:var(--surface);border-radius:999px;padding:9px 14px;white-space:nowrap;box-shadow:0 1px 0 rgba(16,41,43,.06);transition:background .2s,color .2s}
+.cta-nav{flex:none;font-size:var(--fs-small);font-weight:500;font-variant-numeric:tabular-nums;background:var(--surface);border-radius:999px;padding:12px 16px;line-height:20px;min-height:44px;white-space:nowrap;transition:background .2s,color .2s}
 .cta-nav:hover{background:var(--ink);color:#fff}
-.cta-nav:active,.link-prices:active,.cta-contact:active{transform:scale(.98)}
+.cta-nav:active,.link-prices:active{transform:scale(.98)}
 .cn-l{display:none}
-.hero{position:relative;margin-top:auto;padding:28px 18px 26px}
-.hero h1{font-size:clamp(46px,13vw,168px);line-height:.92;letter-spacing:-.04em;font-weight:300;margin:0;overflow-wrap:anywhere}
-.hero h1.long{font-size:clamp(38px,8.6vw,112px);line-height:.96}
-.hero h1 .w{display:inline-block;animation:word .7s var(--ease) both;animation-delay:calc(var(--i)*90ms + .15s)}
-.sub{margin:22px 0 0;color:var(--muted);max-width:44ch;font-size:17px;animation:rise .9s .6s var(--ease) both}
-.ctas{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;animation:rise .9s .75s var(--ease) both}
-.cta-hero{display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:#fff;font-weight:500;font-size:16px;padding:8px 8px 8px 22px;border-radius:999px;transition:background .25s,transform .1s}
+.hero{margin-top:auto;padding-top:36px;padding-bottom:26px}
+/* The clinic name is display type; fitType() shrinks it when one word would not fit, so names never break mid-word. */
+.hero h1{font-size:clamp(46px,12.4vw,96px);line-height:.94;letter-spacing:-.04em;font-weight:300;margin:0;overflow-wrap:normal;hyphens:manual}
+.hero h1.long{font-size:clamp(38px,10.2vw,72px);line-height:.98}
+.hero h1 .w{display:inline-block}
+.sub{margin:16px 0 0;color:var(--muted);max-width:40ch;font-size:var(--fs-lead);line-height:1.5}
+/* Proof that belongs to this clinic: its Google rating and its street, each shown only when the data exists. */
+.facts{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.fact{display:flex;align-items:flex-start;gap:10px;line-height:1.35}
+.fact svg{flex:none;width:18px;height:18px;margin-top:1px;color:var(--accent)}
+.fact b{font-weight:500;font-variant-numeric:tabular-nums}
+.fact small{display:block;margin-top:3px;font-size:var(--fs-meta);color:var(--muted)}
+a.fact{padding:3px 0;min-height:44px}
+span.fact{padding:3px 0}
+a.fact small{text-decoration:underline;text-decoration-color:rgba(82,103,106,.45);text-underline-offset:3px}
+.ctas{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media (max-width:379px){.ctas>a{flex:1 1 100%}.cta-hero{justify-content:space-between}.link-prices{text-align:center}}
+.cta-hero{display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:#fff;font-weight:500;font-size:var(--fs-cta);padding:8px 8px 8px 20px;border-radius:999px;transition:background .25s,transform .1s}
 .cta-hero:hover{background:var(--deep)}
 .cta-hero:active{transform:scale(.98)}
-.cta-hero i{width:38px;height:38px;border-radius:50%;background:#fff;position:relative;flex:none;transition:transform .3s var(--ease)}
-.cta-hero i::before{content:"";position:absolute;left:13px;top:13px;width:10px;height:10px;border-top:2px solid var(--deep);border-right:2px solid var(--deep)}
-@media (hover:hover) and (pointer:fine){.cta-hero:hover i{transform:rotate(45deg)}}
-.link-prices{font-weight:500;padding:14px 20px;border-radius:999px;background:var(--surface);transition:background .2s,color .2s}
+.cta-num{display:none;font-weight:400;font-variant-numeric:tabular-nums}
+.cta-hero i{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--deep);flex:none;display:grid;place-items:center}
+.cta-hero i svg{width:18px;height:18px}
+.link-prices{font-weight:500;font-size:var(--fs-cta);line-height:24px;padding:15px 18px;border-radius:999px;background:var(--surface);transition:background .2s,color .2s}
 .link-prices:hover{background:var(--ink);color:#fff}
-@keyframes word{from{opacity:0;transform:translateY(.6em)}to{opacity:1;transform:none}}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@media (min-width:900px){.links{display:flex}.cn-s{display:none}.cn-l{display:inline}.panel{min-height:min(760px,92vh);margin:14px}.nav{padding:22px 34px}.hero{padding:40px 34px 44px}}
+/* The one entrance. It starts when the page is ready (clinic rendered, web font in): the name rises out of a soft blur word by word,
+   then the line, the facts and the buttons settle within 0.3 s. Reduced motion: everything simply appears. */
+.js .hero h1,.js .hero h1 .w,.js .sub,.js .facts,.js .ctas{opacity:0}
+.ready .hero h1,.ready .hero h1 .w,.ready .sub,.ready .facts,.ready .ctas{opacity:1}
+.ready .hero h1 .w{animation:name .62s var(--ease) both;animation-delay:calc(var(--i)*60ms)}
+.ready .sub,.ready .facts,.ready .ctas{animation:rise .5s var(--ease) both}
+.ready .sub{animation-delay:calc((var(--n,2) - 1)*60ms + 160ms)}.ready .facts{animation-delay:calc((var(--n,2) - 1)*60ms + 220ms)}.ready .ctas{animation-delay:calc((var(--n,2) - 1)*60ms + 280ms)}
+@keyframes name{from{opacity:0;filter:blur(10px);transform:translateY(.2em)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (min-width:900px){
+  .links{display:flex}.cn-s{display:none}.cn-l{display:inline}
+  .panel{min-height:min(760px,92vh);margin:14px}
+  .halo{display:block}
+  .nav{padding-top:22px;padding-bottom:22px}
+  .hero{padding-top:40px;padding-bottom:48px}
+  .hero h1,.sub,.facts{max-width:min(720px,56%)}
+  .sub{margin-top:24px}
+  .facts{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:28px}
+  .facts li+li{padding-left:32px;border-left:1px solid var(--line)}
+  .ctas{margin-top:30px}
+  .cta-hero{gap:10px}
+  .cta-num:not(:empty){display:inline}
+  .cta-num::before{content:"· ";opacity:.7}
+}
 </style>
-<div class="ribbon"><div class="wrap">Черновик сайта: <span data-f="name">Ваша клиника</span>. Фото и тексты показаны для примера.</div></div>
+<main id="main">
+<div class="ribbon"><div class="wrap">Черновик сайта: <span data-f="name">Ваша клиника</span>. Фото и&nbsp;тексты показаны для примера.<span class="miss" hidden> Код клиники из ссылки не найден, поэтому показан общий пример.</span></div></div>
 <div class="panel" id="top">
   <canvas class="halo" aria-hidden="true"></canvas>
   <header class="nav">
@@ -91,166 +126,164 @@ h2{font-size:clamp(30px,4.6vw,48px);line-height:1.06;letter-spacing:-.03em;font-
   </header>
   <section class="hero">
     <h1 data-f="headline">Ваша клиника</h1>
-    <p class="sub" data-f="sub">Лечение зубов, гигиена, имплантация и исправление прикуса. Запись по телефону или в мессенджере.</p>
+    <p class="sub" data-f="sub">Лечение зубов, гигиена, имплантация и&nbsp;исправление прикуса. Запись по&nbsp;телефону.</p>
+    <ul class="facts">
+      <li data-f="ratingbox" hidden><a class="fact" data-f="mapslink" href="https://www.google.com/maps" target="_blank" rel="noreferrer"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.47 5.18 5.68.7-4.18 3.92 1.08 5.63L10 14.48l-5.05 2.75 1.08-5.63L1.85 7.68l5.68-.7z"/></svg><span><b data-f="rating">4,9</b> из 5 · <span data-f="count">120 отзывов</span><small>Google Maps, декабрь 2026 года</small></span><span class="vh"> (откроется в новой вкладке)</span></a></li>
+      <li data-f="placebox" hidden><span class="fact"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M10 18s-5.6-5.3-5.6-9.6A5.6 5.6 0 0 1 10 2.8a5.6 5.6 0 0 1 5.6 5.6C15.6 12.7 10 18 10 18z"/><circle cx="10" cy="8.4" r="2" fill="currentColor"/></svg><span data-f="place"></span></span></li>
+    </ul>
     <div class="ctas">
-      <a class="cta-hero" data-book href="#contacts">Записаться<i aria-hidden="true"></i></a>
+      <a class="cta-hero" data-book href="#contacts">Записаться<span class="cta-num" data-f="phone"></span><i aria-hidden="true"><svg viewBox="0 0 20 20"><path fill="currentColor" d="M5.6 2.5c.5-.2 1 0 1.3.4l1.6 2.6c.3.5.2 1.1-.2 1.5l-1.2 1c.8 1.7 2.1 3 3.8 3.8l1-1.2c.4-.4 1-.5 1.5-.2l2.6 1.6c.4.3.6.8.4 1.3l-.6 1.6c-.3.8-1.1 1.3-2 1.2C8.4 15.6 4.4 11.6 3.9 5.2c-.1-.9.4-1.7 1.2-2z"/></svg></i></a>
       <a class="link-prices" href="#services" data-go="services">Услуги и цены</a>
     </div>
   </section>
 </div>
 
-<main>
-
 <style>
-.media{position:relative;margin:0 10px;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--tint)}
+.media{position:relative;margin:0 10px 48px;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--tint)}
 .media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.media figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.86);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--ink)}
-.js .media.rv{opacity:1;transform:none;clip-path:inset(7% 9% round 22px);transition:clip-path 1.3s var(--ease)}
-.js .media.rv.in{clip-path:inset(0 round 22px)}
-.ticker{overflow:hidden;white-space:nowrap;padding:26px 0;border-bottom:1px solid var(--line)}
-.ticker div{display:inline-block;animation:tick 40s linear infinite;font-size:clamp(26px,5vw,56px);font-weight:300;letter-spacing:-.03em}
-.ticker span{margin:0 .45em}
-.ticker em{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--accent);vertical-align:middle}
-@keyframes tick{to{transform:translateX(-50%)}}
-@media (min-width:900px){.media{margin:0 14px;aspect-ratio:21/9}}
+.media figcaption,.place figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.88);border-radius:999px;padding:6px 12px;font-size:var(--fs-meta);color:var(--ink)}
+@media (max-width:899px) and (prefers-reduced-motion:no-preference){.js .media{clip-path:inset(5% 7% round 22px)}.ready .media{clip-path:inset(0 round 22px);transition:clip-path .9s var(--ease) .12s}
+  .js .media figcaption{opacity:0}.ready .media figcaption{opacity:1;transition:opacity .3s var(--ease) .55s}}
+.vt{position:absolute;right:12px;top:12px;width:44px;height:44px;border:0;padding:0;border-radius:50%;background:rgba(255,255,255,.88);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.vt svg{width:16px;height:16px}
+.vt .i-play,.vt.paused .i-pause{display:none}
+.vt.paused .i-play{display:block}
+@media (min-width:900px){.media{margin:0 14px 88px;aspect-ratio:21/9}}
 </style>
-<figure class="media rv">
-  <img data-f="heroimg" src="assets/hero-dental.jpg" alt="Кабинет клиники, фото для примера" width="1400" height="1050">
-  <video data-f="herovid" src="assets/hero.mp4" poster="assets/hero-dental.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+<figure class="media">
+  <img data-f="heroimg" alt="Кабинет клиники, фото для примера" width="1400" height="1050">
+  <video data-f="herovid" muted playsinline preload="none" aria-hidden="true"></video>
+  <button class="vt paused" type="button" aria-label="Включить видео" hidden><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2h3v12H4zM9 2h3v12H9z"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4.5 2.2 13.5 8l-9 5.8z"/></svg></button>
   <figcaption>Здесь будет видео или фото вашего кабинета</figcaption>
 </figure>
-<div class="ticker" aria-hidden="true"><div data-f="ticker"></div></div>
 
 <style>
-.score{background:var(--surface);border-radius:var(--r);padding:26px 24px 24px;display:flex;align-items:flex-end;gap:18px;margin-bottom:14px}
-.score b{font-weight:300;font-size:clamp(84px,22vw,128px);line-height:.8;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.score-t{font-size:15px;line-height:1.45;padding-bottom:2px}
-.score-t strong{display:block;font-weight:500}
-.score-t em{font-style:normal;color:var(--muted)}
-.src{margin:0 0 34px;font-size:13px;color:var(--muted)}
-.src a{color:var(--deep);border-bottom:1px solid currentColor}
-.say{font-size:clamp(26px,4.4vw,46px);line-height:1.18;letter-spacing:-.025em;font-weight:400;margin:0;max-width:22ch}
-.say .w{color:#A9BAB5;transition:color .35s}
-.say .w.on{color:var(--ink)}
-@media (min-width:900px){.proof{display:grid;grid-template-columns:420px 1fr;gap:64px;align-items:start}.src{margin:0}.say{max-width:20ch}}
+/* Services read as one list: every row has a name, a line on what it is, and a visible slot for the clinic's own price. */
+#services h2{margin-bottom:20px}
+.cards{background:var(--surface);border-radius:var(--r);padding:4px 22px}
+.card{padding:18px 0;display:grid;grid-template-columns:1fr auto;column-gap:14px;row-gap:4px;align-items:start}
+.card>div{grid-column:1}
+.card>p:not(.price){grid-column:1 / -1}
+.card .price{grid-column:2;grid-row:1;margin:2px 0 0}
+.ps-l{display:none}
+.card+.card{border-top:1px solid var(--line)}
+.card h3{margin:0;font-size:var(--fs-title);line-height:1.25;letter-spacing:-.01em;font-weight:500}
+.card p{margin:0;font-size:var(--fs-small);line-height:1.5;color:var(--muted)}
+.note{margin:16px 0 0;font-size:var(--fs-small);color:var(--muted)}
+.slot{display:inline-block;border:1.5px dashed var(--ph-line);border-radius:10px;padding:2px 10px;font-size:var(--fs-meta);font-weight:400;line-height:1.5;color:var(--muted)}
+@media (min-width:900px){
+  .cards{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;padding:8px 32px}
+  .card{align-items:center;column-gap:24px;padding:22px 0}
+  .card>p:not(.price){grid-column:1}
+  .card .price{grid-row:1 / span 2;margin:0}
+  .ps-s{display:none}.ps-l{display:inline}
+  .card+.card{border-top:0}
+  .card:nth-child(n+3){border-top:1px solid var(--line)}
+}
 </style>
-<section class="wrap sec proof">
-  <div data-f="ratingbox" hidden>
-    <div class="score rv"><b data-f="rating">4,9</b><div class="score-t"><strong>из 5 в Google Maps</strong><em data-f="count">120 отзывов</em></div></div>
-    <p class="src">Данные Google Maps, декабрь 2026 года. <a data-f="mapslink" href="https://www.google.com/maps" target="_blank" rel="noreferrer">Открыть отзывы</a></p>
-  </div>
-  <p class="say" data-f="say">Сначала осмотр и понятный план.</p>
-</section>
-
-<style>
-.shead{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}
-.shead h2{margin:0}
-.arrows{display:none;gap:8px}
-.arrows button{position:relative;width:46px;height:46px;border-radius:50%;border:0;background:var(--surface);color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
-.arrows button::before{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:translate(-70%,-50%) rotate(45deg)}
-.arrows button[data-dir="-1"]::before{transform:translate(-30%,-50%) rotate(-135deg)}
-.arrows button:active{transform:scale(.95)}
-.arrows button:hover{background:var(--ink);color:#fff}
-.cards{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 10px;scrollbar-width:none}
-.cards::-webkit-scrollbar{display:none}
-.card{position:relative;flex:0 0 78%;min-width:0;max-width:340px;height:380px;border-radius:var(--r);overflow:hidden;scroll-snap-align:start;padding:22px;display:flex;flex-direction:column;justify-content:space-between;background:var(--surface)}
-.card h3{margin:0;font-size:24px;line-height:1.12;letter-spacing:-.02em;font-weight:400}
-.card p{margin:0;font-size:15px;max-width:26ch}
-.card.c1{background:var(--deep);color:#fff}
-.card.c3{background:var(--tint)}
-.card.ph{color:#fff;background:var(--ink)}
-.card.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
-.card.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,41,43,.55) 0%,rgba(16,41,43,.05) 45%,rgba(16,41,43,.8) 100%)}
-.card.ph>*:not(img){position:relative;z-index:1}
-@media (hover:hover) and (pointer:fine){.card:hover img{transform:scale(1.05)}}
-.note{margin:18px 0 0;font-size:14px;color:var(--muted)}
-@media (min-width:900px){.arrows{display:flex}.card{flex-basis:300px}}
-</style>
-<section id="services" class="wrap sec">
-  <div class="shead">
-    <h2 class="rv">Услуги и цены</h2>
-    <div class="arrows"><button type="button" data-dir="-1" aria-label="Назад"></button><button type="button" data-dir="1" aria-label="Вперёд"></button></div>
-  </div>
-  <div class="cards" data-f="services" tabindex="0" aria-label="Услуги клиники"></div>
-  <p class="note">Цены подставим из вашего прайса.</p>
+<section id="services" class="wrap sec" aria-labelledby="services-h">
+  <h2 id="services-h">Услуги и цены</h2>
+  <div class="cards" data-f="services"></div>
+  <p class="note">Список услуг и цены возьмём из вашего прайса.</p>
 </section>
 
 <style>
 .team{display:grid;gap:10px}
-.person{border:1.5px dashed #BCCDC7;border-radius:var(--r);padding:22px;display:flex;align-items:center;gap:16px}
+.person{border:1.5px dashed var(--ph-line);border-radius:var(--r);padding:22px;display:flex;align-items:center;gap:16px}
 .ava{width:64px;height:64px;border-radius:50%;background:var(--tint);position:relative;overflow:hidden;flex:none}
 .ava::before{content:"";position:absolute;left:22px;top:13px;width:20px;height:20px;border-radius:50%;background:#B4D0C6}
 .ava::after{content:"";position:absolute;left:10px;top:38px;width:44px;height:40px;border-radius:22px;background:#B4D0C6}
 .person b{display:block;font-weight:500}
-.person span{color:var(--muted);font-size:15px}
+.person span{color:var(--muted);font-size:var(--fs-small)}
 @media (min-width:900px){.team{grid-template-columns:repeat(3,1fr)}.person{flex-direction:column;align-items:flex-start;padding:28px}}
 </style>
 <section id="team" class="wrap sec">
-  <h2 class="rv" data-f="teamtitle">Наши врачи</h2>
-  <p class="lead rv">Сюда добавим фото, стаж и специализацию каждого.</p>
+  <h2 data-f="teamtitle">Наши врачи</h2>
+  <p class="lead">Сюда добавим фото, стаж и&nbsp;специализацию каждого.</p>
   <div class="team">
-    <div class="person rv"><div class="ava"></div><div><b data-f="teamslot">Имя врача</b><span>Специализация, стаж</span></div></div>
-    <div class="person rv"><div class="ava"></div><div><b data-f="teamslot">Имя врача</b><span>Специализация, стаж</span></div></div>
-    <div class="person rv"><div class="ava"></div><div><b data-f="teamslot">Имя врача</b><span>Специализация, стаж</span></div></div>
+    <div class="person"><div class="ava"></div><div><b data-f="teamslot">Имя врача</b><span>Специализация, стаж</span></div></div>
+    <div class="person"><div class="ava"></div><div><b data-f="teamslot">Имя врача</b><span>Специализация, стаж</span></div></div>
+    <div class="person"><div class="ava"></div><div><b data-f="teamslot">Имя врача</b><span>Специализация, стаж</span></div></div>
   </div>
 </section>
 
 <style>
 .contact{display:grid;gap:10px;margin-top:24px}
 .box{background:var(--surface);border-radius:var(--r);padding:26px}
-.box dl{margin:0 0 22px;display:grid;gap:16px}
-.box dt{font-size:13px;color:var(--muted)}
-.box dd{margin:0;font-weight:500;font-size:18px}
+.box dl{margin:0 0 8px;display:grid;gap:18px}
+.box dt{font-size:var(--fs-meta);color:var(--muted)}
+.box dd{margin:2px 0 0;font-weight:500;font-size:var(--fs-title);line-height:1.35}
 .box dd.mono{font-variant-numeric:tabular-nums}
-.cta-contact{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:999px;padding:17px 22px;font-weight:500;transition:background .25s}
-.cta-contact:hover{background:var(--deep)}
-.cta-contact span{font-weight:400;font-size:14px;opacity:.85;font-variant-numeric:tabular-nums}
-.link-route{display:inline-block;margin-top:18px;font-weight:500;border-bottom:1.5px solid var(--line);padding-bottom:2px;transition:border-color .2s}
+/* When the clinic's address or phone is not known, its row stays visible as a marked slot. */
+[data-f="placebox"]:not([hidden])+.slot-row,[data-f="phonebox"]:not([hidden])+.slot-row{display:none}
+.link-route{display:inline-block;margin-top:6px;font-weight:500;line-height:1.5;padding:12px 0 7px;border-bottom:1.5px solid var(--line);transition:border-color .2s}
+.box .tel{display:inline-block;padding:10px 0;margin:-10px 0}
 .link-route:hover{border-color:var(--ink)}
-.place{border-radius:var(--r);overflow:hidden;min-height:260px;background:var(--tint);position:relative}
+.nocode [data-f="mapslink"]{display:none}
+.place{position:relative;margin:0;border-radius:var(--r);overflow:hidden;min-height:260px;background:var(--tint)}
 .place img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.foot{margin-top:10px;padding-top:26px;padding-bottom:36px;color:var(--muted);font-size:14px;display:grid;gap:6px}
-.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px;background:rgba(238,242,239,.94);z-index:20;transition:transform .4s var(--ease)}
-.js .bar{transform:translateY(110%)}
-.js .bar.on{transform:none}
+.foot{margin-top:10px;padding-top:26px;padding-bottom:36px;color:var(--muted);font-size:var(--fs-small);display:grid;gap:8px;justify-items:start}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px;background:rgba(238,242,239,.94);z-index:20;transition:transform .25s var(--ease),visibility 0s linear .25s}
+.js .bar{transform:translateY(110%);visibility:hidden}
+.js .bar.on{transform:none;visibility:visible;transition:transform .4s var(--ease)}
 .cta-bar{display:block;text-align:center;background:var(--accent);color:#fff;font-weight:500;font-size:17px;padding:15px;border-radius:999px}
 .cta-bar:active{transform:scale(.98)}
-@media (min-width:900px){.contact{grid-template-columns:400px 1fr}.bar{display:none}}
+.cb-l{display:none}
+.nocode .cb-s,.nocode .call-label{display:none}.nocode .cb-l{display:inline}
+@media (min-width:900px){
+  .contact{grid-template-columns:400px 1fr}
+  /* On wide screens the booking bar becomes a small pill with the number in the corner. */
+  .bar{left:auto;right:24px;bottom:24px;padding:0;background:none}
+  .js .bar{transform:translateY(160%)}
+  .cta-bar{display:inline-flex;padding:14px 22px;font-size:var(--fs-small);font-variant-numeric:tabular-nums;box-shadow:0 10px 30px -10px rgba(16,41,43,.45)}
+  .cb-s{display:none}.cb-l{display:inline}
+}
+/* Between 900 and 1620px the corner pill would sit over the content column; there the header number and the contacts do the job. */
+@media (min-width:900px) and (max-width:1619px){.bar{display:none}}
 </style>
 <section id="contacts" class="wrap sec">
-  <h2 class="rv">Контакты</h2>
+  <h2>Контакты</h2>
   <div class="contact">
-    <div class="box rv">
+    <div class="box">
       <dl>
         <div data-f="placebox" hidden><dt>Адрес</dt><dd data-f="place"></dd></div>
-        <div data-f="phonebox" hidden><dt>Телефон</dt><dd class="mono" data-f="phone"></dd></div>
-        <div><dt>Часы работы</dt><dd>Добавим ваш график</dd></div>
+        <div class="slot-row"><dt>Адрес</dt><dd><span class="slot">Добавим адрес клиники</span></dd></div>
+        <div data-f="phonebox" hidden><dt>Телефон</dt><dd class="mono"><a class="tel" data-book href="#contacts" data-f="phone"></a></dd></div>
+        <div class="slot-row"><dt>Телефон</dt><dd><span class="slot">Добавим номер для записи</span></dd></div>
+        <div><dt>Часы работы</dt><dd><span class="slot">Добавим ваш график</span></dd></div>
       </dl>
-      <a class="cta-contact" data-book href="#contacts">Записаться<span data-f="phone"></span></a>
-      <a class="link-route" data-f="mapslink" href="https://www.google.com/maps" target="_blank" rel="noreferrer">Показать на карте</a>
+      <a class="link-route" data-f="mapslink" href="https://www.google.com/maps" target="_blank" rel="noreferrer">Показать на карте<span class="vh"> (откроется в новой вкладке)</span></a>
     </div>
-    <div class="place rv"><img src="assets/reception.jpg" alt="Зона ожидания, фото для примера" loading="lazy"></div>
+    <figure class="place"><img src="assets/reception.jpg" alt="Зона ожидания, фото для примера" loading="lazy"><figcaption>Фото для примера</figcaption></figure>
   </div>
 </section>
 
 <style>
-.call{margin:10px;border-radius:var(--r);background:var(--ink);color:#EAF2EF;padding:34px 22px 30px;overflow:hidden}
-.call a.big{display:block;font-size:clamp(30px,8.6vw,128px);font-weight:300;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1;margin:0 0 24px;white-space:nowrap;transition:color .3s}
+/* The close: how the first visit works, then the number itself as the last call to action. */
+.call{margin:48px 10px 10px;border-radius:var(--r);background:var(--ink);color:#EAF2EF;padding:34px 22px 30px;overflow:hidden}
+.call .say{font-size:clamp(24px,3.4vw,38px);line-height:1.22;letter-spacing:-.02em;font-weight:300;margin:0 0 32px;max-width:24ch}
+.call-label{margin:0 0 6px;font-size:var(--fs-meta);color:#9DB5AE;letter-spacing:.01em}
+.call a.big{display:inline-block;font-size:clamp(30px,8.4vw,80px);font-weight:300;letter-spacing:-.035em;font-variant-numeric:tabular-nums;line-height:1.05;white-space:nowrap;transition:color .3s}
+.call a.big{padding:7px 0}
 .call a.big:hover{color:#8FD3BF}
-.call p{margin:0;color:#9DB5AE;max-width:44ch}
-@media (min-width:900px){.call{margin:14px;padding:56px 44px 46px}}
+.call :focus-visible{outline-color:#8FD3BF}
+@media (min-width:900px){.call{margin:88px 14px 14px;padding:56px 44px 50px;padding-left:max(44px,calc(50% - 586px));padding-right:max(44px,calc(50% - 586px))}}
 </style>
-<section class="call rv"><a class="big" data-book data-f="bigphone" href="#contacts">Записаться</a><p>Позвоните или напишите в мессенджер. Администратор подберёт время.</p></section>
+<section class="call" aria-label="Запись">
+  <p class="say" data-f="say">Сначала осмотр и понятный план.</p>
+  <p class="call-label">Запись по телефону</p>
+  <a class="big" data-book data-f="bigphone" href="#contacts">Записаться</a>
+</section>
 
+<div class="bar"><a class="cta-bar" data-book href="#contacts"><span class="cb-s">Записаться по телефону</span><span class="cb-l" data-f="phone-or-contacts">Контакты</span></a></div>
 </main>
 
 <footer class="wrap foot">
   <span data-f="name">Ваша клиника</span>
-  <span>Номер лицензии клиники укажем здесь после согласования.</span>
-  <span>Это черновик. Сайт ещё не опубликован от имени клиники.</span>
+  <span class="slot">Номер лицензии клиники укажем здесь после согласования</span>
+  <span>Это черновик. Сайт ещё не опубликован от&nbsp;имени клиники.</span>
 </footer>
 
-<div class="bar"><a class="cta-bar" data-book href="#contacts">Записаться</a></div>
 
 <script>
 // Clinics: the code after # (or ?c=) picks one. Fields: name, city, phone, kind (d dental, c cosmetology), address, Google Maps rating, review count.
@@ -315,19 +348,20 @@ const CLINICS = {
 const DEFAULT = ["Ваша клиника", "Ташкент", "", "d"];
 const COPY = {
   d: {
-    kicker: "Стоматология", sub: "Лечение зубов, гигиена, имплантация и исправление прикуса. Запись по телефону или в мессенджере.", heroimg: "assets/hero-dental.jpg",
-    say: "Приём по записи. Администратор подберёт время, а план лечения и стоимость вы узнаете на первом визите.",
+    kicker: "Стоматология", sub: "Лечение зубов, гигиена, имплантация и\u00A0исправление прикуса. Запись по\u00A0телефону.", heroimg: "assets/hero-dental.jpg",
+    say: "Приём по\u00A0записи. Администратор подберёт время, а\u00A0план лечения и\u00A0стоимость вы узнаете на\u00A0первом визите.",
     teamtitle: "Наши врачи", teamslot: "Имя врача",
     services: [["Консультация и осмотр", "Осмотр, снимок и план лечения"], ["Лечение кариеса", "Пломбы и восстановление зуба"], ["Профессиональная чистка", "Удаление налёта и камня"], ["Отбеливание", "Безопасное осветление эмали"], ["Имплантация", "Восстановление утраченных зубов"], ["Брекеты и элайнеры", "Исправление прикуса у взрослых и детей"]]
   },
   c: {
-    kicker: "Косметология", sub: "Уход за кожей, чистки, пилинги и аппаратные процедуры. Запись по телефону или в мессенджере.", heroimg: "assets/hero-cosmo.jpg",
-    say: "Приём по записи. Администратор подберёт время, а план ухода и стоимость вы узнаете на консультации.",
+    kicker: "Косметология", sub: "Уход за кожей, чистки, пилинги и\u00A0аппаратные процедуры. Запись по\u00A0телефону.", heroimg: "assets/hero-cosmo.jpg",
+    say: "Приём по\u00A0записи. Администратор подберёт время, а\u00A0план ухода и\u00A0стоимость вы узнаете на\u00A0консультации.",
     teamtitle: "Наши специалисты", teamslot: "Имя специалиста",
     services: [["Консультация косметолога", "Осмотр кожи и план ухода"], ["Чистка лица", "Глубокое очищение и уход"], ["Пилинг", "Обновление и выравнивание тона"], ["Биоревитализация", "Увлажнение и восстановление кожи"], ["Лазерная эпиляция", "Курс процедур для гладкой кожи"], ["Уходовые программы", "Подбор ухода под тип кожи"]]
   }
 };
-const CARD_STYLE = ["c1", "", "ph detail", "c3", "ph reception", ""];
+// Services render as plain list rows; no photo or colour cards.
+const CARD_STYLE = [""];
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const has = (k) => Object.prototype.hasOwnProperty.call(CLINICS, k);
 function pickCode() {
@@ -396,76 +430,164 @@ function render(code) {
   document.title = code ? name + ": черновик сайта" : "Черновик сайта клиники";
   fitBrand();
 }
-// On a narrow screen a long clinic name does not fit beside the call button; the headline below already carries it.
+// render() calls this last, and it runs again on resize and once the web font has loaded:
+// it dresses the freshly rendered page, then fits type against the real glyphs, not the fallback font.
 function fitBrand() {
-  const b = document.querySelector(".brand"), t = b.querySelector("span");
-  b.classList.remove("cut");
-  if (t.scrollWidth > t.clientWidth + 1) b.classList.add("cut");
+  dress();
+  syncVideo();
+  fitType();
 }
-
-// Reveal on scroll: blocks rise into place as they enter the screen.
-const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => entries.forEach((en) => {
-  if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
-}), { rootMargin: "0px 0px -6% 0px" }) : null;
-function reveal() {
-  if (!io) return;
-  document.documentElement.classList.add("js");
-  document.querySelectorAll(".card, .note").forEach((el) => el.classList.add("rv"));
-  document.querySelectorAll(".rv").forEach((el) => {
-    if (el.dataset.seen) return;
-    el.dataset.seen = "1";
-    const i = Array.prototype.indexOf.call(el.parentNode.children, el);
-    el.style.setProperty("--d", Math.min(i, 4) * 60 + "ms");
-    io.observe(el);
+// The clinic name never breaks inside a word: if its longest word is wider than the column, the size steps down until it fits.
+function fitType() {
+  const h = document.querySelector(".hero h1");
+  if (!h) return;
+  h.style.fontSize = "";
+  let widest = 0;
+  h.querySelectorAll(".w").forEach((w) => { widest = Math.max(widest, w.offsetWidth); });
+  const room = h.clientWidth;
+  if (widest > room) h.style.fontSize = Math.max(26, Math.floor(parseFloat(getComputedStyle(h).fontSize) * room / widest * 0.98)) + "px";
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBrand);
+// Additions to what render() drew; safe to run any number of times.
+function dress() {
+  const code = current, asked = code ? "" : (new URLSearchParams(location.search).get("c") || location.hash.replace(/^#/, ""));
+  document.documentElement.classList.toggle("nocode", !code);
+  document.querySelector(".ribbon .miss").hidden = !!code || !asked || !!document.getElementById(asked);
+  const nm = document.querySelector(".brand span").textContent.trim();
+  document.querySelector(".mark").textContent = nm ? nm[0].toUpperCase() : "";
+  // Each service row gets a visible slot for the clinic's own price: no price is ever invented here.
+  document.querySelectorAll(".cards .card").forEach((c) => {
+    if (c.querySelector(".price")) return;
+    const p = document.createElement("p"); p.className = "price";
+    const s = document.createElement("span"); s.className = "slot";
+    s.innerHTML = "<span class=\"ps-s\">цена</span><span class=\"ps-l\">цена из вашего прайса</span>";
+    p.append(s); c.append(p);
   });
-  // Safety net: if nothing was revealed, show everything.
-  setTimeout(() => { if (!document.querySelector(".rv.in")) document.querySelectorAll(".rv").forEach((el) => el.classList.add("in")); }, 6000);
 }
 
-// Scroll work: the statement darkens word by word, the booking bar slides in.
-const bar = document.querySelector(".bar");
-function onScroll() {
-  const y = window.scrollY || document.documentElement.scrollTop;
-  bar.classList.toggle("on", y > 320);
-  const say = document.querySelector(".say");
-  const r = say.getBoundingClientRect(), vh = innerHeight;
-  const p = calm ? 1 : Math.max(0, Math.min(1, (vh * 0.86 - r.top) / (r.height + vh * 0.42)));
-  const ws = say.querySelectorAll(".w");
-  ws.forEach((w, i) => w.classList.toggle("on", i < Math.ceil(p * ws.length)));
+// Motion. One authored moment: once the page is ready, the clinic's name rises out of a soft blur. On wide screens a ring
+// of points gathers beside it and comes to rest; on phones the cabinet photo opens from an inset. Nothing animates on scroll.
+// The hashchange handler calls reveal() and onScroll(), so both keep their names.
+function reveal() { document.documentElement.classList.add("js"); }
+// Ready = the clinic is rendered and the web font is in (or 0.7 s have passed). The entrance waits for it, so the name never
+// shows in the fallback font first. A timer in <head> sets the same class if this script fails before this point.
+function markReady() {
+  const hero = document.querySelector(".hero");
+  hero.style.setProperty("--n", hero.querySelectorAll("h1 .w").length);
+  document.documentElement.classList.add("ready");
+  halo.start();
 }
-addEventListener("scroll", onScroll, { passive: true });
-addEventListener("resize", onScroll);
+const nameEl = document.querySelector(".hero h1");
+const fontsIn = document.fonts && document.fonts.load ? document.fonts.load("300 1em Onest", nameEl.textContent).catch(() => {}) : Promise.resolve();
+Promise.race([fontsIn, new Promise((r) => setTimeout(r, 700))]).then(() => requestAnimationFrame(markReady));
+clearTimeout(window.__rt);
+
+// The booking bar shows only while no other call button is on screen: not over the hero buttons, the contacts or the closing number.
+const bar = document.querySelector(".bar");
+const ctaInView = new Set();
+const barIO = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+  entries.forEach((en) => { if (en.isIntersecting) ctaInView.add(en.target); else ctaInView.delete(en.target); });
+  onScroll();
+}) : null;
+if (barIO) document.querySelectorAll(".ctas, #contacts .tel, #contacts .link-route, #contacts [data-f=phonebox] + .slot-row, .call a.big").forEach((el) => barIO.observe(el));
+else addEventListener("scroll", () => onScroll(), { passive: true });
+function onScroll() {
+  bar.classList.toggle("on", barIO ? ctaInView.size === 0 && scrollY > 80 : scrollY > 320);
+}
 addEventListener("resize", fitBrand);
 
-// Hero: a slow ring of particles, drawn on canvas. One still frame when the viewer asked for less motion.
-(function halo() {
-  const cv = document.querySelector(".halo"), ctx = cv.getContext("2d");
-  const N = innerWidth < 700 ? 1900 : 3400, pts = [];
-  for (let i = 0; i < N; i++) pts.push([Math.random() * 6.2832, Math.random() * 6.2832, (Math.random() - 0.5) * (Math.random() < 0.12 ? 0.5 : 0.1), Math.random()]);
-  let w = 0, h = 0, run = true;
+// Hero video, dental pages only and never with reduced motion (render() hides it then). It loads once the photo is on screen,
+// plays once, pauses when scrolled away, and the button on the photo stops or replays it.
+const vid = document.querySelector("video[data-f=herovid]"), vt = document.querySelector(".vt");
+let vidStopped = false, vidInView = !("IntersectionObserver" in window);
+function playVideo() {
+  if (!vid.getAttribute("src")) vid.src = "assets/hero.mp4";
+  const pr = vid.play(); if (pr && pr.catch) pr.catch(() => {});
+}
+function syncVideo() {
+  vt.hidden = vid.hidden;
+  if (vid.hidden) return;
+  if (vidInView && !vidStopped && !vid.ended) playVideo();
+  else if (!vid.paused) vid.pause();
+}
+if (!vidInView) new IntersectionObserver((e) => { vidInView = e[0].isIntersecting; syncVideo(); }, { threshold: 0.25 }).observe(vid.parentNode);
+vt.addEventListener("click", () => {
+  if (vid.paused || vid.ended) { vidStopped = false; if (vid.ended) vid.currentTime = 0; playVideo(); }
+  else { vidStopped = true; vid.pause(); }
+});
+["play", "pause", "ended"].forEach((type) => vid.addEventListener(type, () => {
+  const playing = !vid.paused && !vid.ended;
+  vt.classList.toggle("paused", !playing);
+  vt.setAttribute("aria-label", playing ? "Остановить видео" : "Включить видео");
+}));
+
+// Hero ring, wide screens only. Points gather from a loose scatter on the right into a ring, drift, and come to rest within
+// about five seconds; then the canvas stops drawing. A mouse over the hero tilts the ring a little.
+// With reduced motion it is one still ring; on phones nothing is drawn.
+const halo = (() => {
+  const cv = document.querySelector(".halo"), wideMQ = matchMedia("(min-width: 900px)");
+  const N = 1500, P = [];
+  for (let i = 0; i < N; i++) {
+    const phi = Math.random() * 6.2832;
+    P.push({ u: Math.random() * 6.2832, cp: Math.cos(phi), sp: Math.sin(phi), r: (Math.random() - 0.5) * (Math.random() < 0.12 ? 0.4 : 0.1),
+      s: Math.random(), sx: 0.45 + Math.random() * 0.55, sy: Math.random(), dl: Math.random() * 420 });
+  }
+  let ctx = null, on = false, raf = 0, seen = true, w = 0, h = 0, last = 0, tau = 0, ang = 0, ph = 0, tilt = 0, tiltTo = 0, yaw = 0, yawTo = 0;
+  const drift = (x) => x < 2000 ? 1 : Math.max(0, 1 - (x - 2000) / 3000) ** 2;
   function size() {
-    const d = Math.min(devicePixelRatio || 1, 2);
-    w = cv.clientWidth; h = cv.clientHeight; cv.width = w * d; cv.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+    const d = Math.min(devicePixelRatio || 1, 1.5);
+    w = cv.clientWidth; h = cv.clientHeight; cv.width = Math.round(w * d); cv.height = Math.round(h * d); ctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#1C7C68";
+    // The ring keeps at least 24px inside the panel on the right; its outermost points reach about 1.55 s from the centre.
+    const s = Math.min(w * 0.15, h * 0.3), cx = Math.min(w * 0.78, w - s * 1.55 - 24), cy = h * 0.47;
+    const a = ang + yaw, b = 1.02 + Math.sin(ph * 0.225) * 0.22 + tilt, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
+    for (let i = 0; i < N; i++) {
+      const p = P[i], g = Math.min(1, Math.max(0, (tau - p.dl) / 1500)), e = 1 - Math.pow(2, -10 * g);
+      const r = 0.26 + p.r + Math.sin(p.u * 3 + ph) * 0.035, q = 1 + r * p.cp;
+      const x = q * Math.cos(p.u), y = r * p.sp, z = q * Math.sin(p.u);
+      const y2 = y * cb - z * sb, z2 = y * sb + z * cb, x3 = x * ca + z2 * sa, z3 = -x * sa + z2 * ca;
+      const k = 2.8 / (2.8 + z3), d = (1 + p.s * 1.5) * k, ox = p.sx * w, oy = p.sy * h;
+      ctx.globalAlpha = (0.16 + 0.7 * (1 - (z3 + 1.5) / 3)) * (0.2 + 0.8 * e);
+      ctx.fillRect(ox + (cx + x3 * s * k - ox) * e, oy + (cy + y2 * s * k - oy) * e, d, d);
+    }
+    ctx.globalAlpha = 1;
   }
   function frame(t) {
-    ctx.clearRect(0, 0, w, h);
-    const wide = w > 800, s = (wide ? Math.min(w, h) * 0.5 : w * 0.56), cx = w * (wide ? 0.74 : 0.72), cy = h * (wide ? 0.52 : 0.23);
-    const a = t * 0.00011, b = 1.02 + Math.sin(t * 0.00009) * 0.22, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
-    for (let i = 0; i < N; i++) {
-      const p = pts[i], u = p[0] + t * 0.00004 * (0.4 + p[3]), r = 0.26 + p[2] + Math.sin(u * 3 + t * 0.0004) * 0.035;
-      const q = 1 + r * Math.cos(p[1]), x = q * Math.cos(u), y = r * Math.sin(p[1]), z = q * Math.sin(u);
-      const y2 = y * cb - z * sb, z2 = y * sb + z * cb, x3 = x * ca + z2 * sa, z3 = -x * sa + z2 * ca;
-      const k = 2.8 / (2.8 + z3), al = 0.16 + 0.7 * (1 - (z3 + 1.5) / 3), d = (1 + p[3] * 1.5) * k;
-      ctx.fillStyle = "rgba(28,124,104," + al.toFixed(3) + ")";
-      ctx.fillRect(cx + x3 * s * k, cy + y2 * s * k, d, d);
-    }
+    raf = 0;
+    const dt = last ? Math.min(50, t - last) : 16; last = t;
+    tau += dt;
+    const v = drift(tau);
+    ang += dt * 0.00011 * v; ph += dt * 0.0004 * v;
+    if (v) for (let i = 0; i < N; i++) P[i].u += dt * 0.00004 * (0.4 + P[i].s) * v;
+    tilt += (tiltTo - tilt) * 0.08; yaw += (yawTo - yaw) * 0.08;
+    draw();
+    const moving = v > 0 || Math.abs(tiltTo - tilt) > 0.0005 || Math.abs(yawTo - yaw) > 0.0005;
+    if (moving && seen && !document.hidden) raf = requestAnimationFrame(frame); else last = 0;
   }
-  function loop(t) { if (run) frame(t); requestAnimationFrame(loop); }
-  size(); addEventListener("resize", size);
-  if (calm) { frame(24000); return; }
-  if ("IntersectionObserver" in window) new IntersectionObserver((e) => { run = e[0].isIntersecting; }).observe(cv);
-  document.addEventListener("visibilitychange", () => { if (document.hidden) run = false; else run = true; });
-  requestAnimationFrame(loop);
+  function kick() { if (on && !calm && seen && !document.hidden && !raf) raf = requestAnimationFrame(frame); }
+  function start() {
+    if (on || !wideMQ.matches || !cv.getContext) return;
+    on = true; ctx = cv.getContext("2d"); size();
+    if (calm) { tau = 1e5; draw(); return; }
+    kick();
+  }
+  addEventListener("resize", () => {
+    if (on) { size(); draw(); } else if (document.documentElement.classList.contains("ready")) start();
+  });
+  if ("IntersectionObserver" in window) new IntersectionObserver((e) => { seen = e[0].isIntersecting; kick(); }).observe(cv);
+  document.addEventListener("visibilitychange", kick);
+  const panel = document.querySelector(".panel");
+  if (!calm && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    panel.addEventListener("pointermove", (ev) => {
+      const r = panel.getBoundingClientRect();
+      yawTo = ((ev.clientX - r.left) / r.width - 0.5) * 0.35; tiltTo = ((ev.clientY - r.top) / r.height - 0.5) * 0.3; kick();
+    });
+    panel.addEventListener("pointerleave", () => { yawTo = 0; tiltTo = 0; kick(); });
+  }
+  return { start };
 })();
 
 let current = pickCode();
@@ -474,19 +596,20 @@ reveal();
 onScroll();
 addEventListener("hashchange", () => { const c = pickCode(); if (c && c !== current) { current = c; render(c); reveal(); scrollTo(0, 0); onScroll(); } });
 // Section links scroll in place so the clinic code stays in the address.
+// Keyboard focus moves with the scroll, so the next Tab continues from the section, not from the header.
+function land(el) {
+  el.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+  if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+  el.focus({ preventScroll: true });
+}
 document.querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", (ev) => {
   ev.preventDefault();
   const el = document.getElementById(a.dataset.go);
-  if (el) el.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+  if (el) land(el);
 }));
 document.querySelectorAll("[data-book]").forEach((a) => a.addEventListener("click", (ev) => {
-  if (a.getAttribute("href") === "#contacts") { ev.preventDefault(); document.getElementById("contacts").scrollIntoView({ behavior: calm ? "auto" : "smooth" }); }
+  if (a.getAttribute("href") === "#contacts") { ev.preventDefault(); land(document.getElementById("contacts")); }
 }));
-// Service cards: arrow buttons and arrow keys move the row sideways.
-const row = document.querySelector(".cards");
-function slide(dir) { row.scrollBy({ left: dir * 320, behavior: calm ? "auto" : "smooth" }); }
-document.querySelectorAll(".arrows button").forEach((b) => b.addEventListener("click", () => slide(Number(b.dataset.dir))));
-row.addEventListener("keydown", (ev) => { if (ev.key === "ArrowRight") slide(1); if (ev.key === "ArrowLeft") slide(-1); });
 </script>
 </body>
 </html>
