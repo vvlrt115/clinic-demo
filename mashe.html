@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ma-shé · черновик сайта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wine:#3b0b0e; --wine-2:#520f13; --wine-3:#6d171c; --ink:#1c0607;
+  --cream:#f4e7d3; --cream-2:#e9d6bb; --gold:#c9a36a; --paper:#fbf5ea;
+  --serif:"Cormorant Garamond","Times New Roman",serif; --sans:"Golos Text",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--wine);color:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.draft{background:var(--ink);color:var(--cream-2);font-size:12.5px;text-align:center;padding:8px 14px;letter-spacing:.02em}
+.draft b{color:var(--gold);font-weight:500}
+
+header{position:sticky;top:0;z-index:20;background:rgba(59,11,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(244,231,211,.12)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--serif);font-size:30px;font-weight:600;letter-spacing:.01em}
+nav{display:flex;gap:28px;font-size:14.5px;color:var(--cream-2)}
+nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--cream);color:var(--wine);font-weight:600;font-size:15px;padding:13px 22px;border-radius:999px;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px);background:#fff}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid rgba(244,231,211,.45)}
+.btn.ghost:hover{background:rgba(244,231,211,.08)}
+.btn.sm{padding:10px 18px;font-size:14px}
+.btn svg{width:18px;height:18px}
+
+.hero{position:relative;padding:72px 0 84px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-20% -10% auto auto;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle at 40% 40%,rgba(201,163,106,.28),rgba(109,23,28,.0) 62%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;position:relative}
+.eyebrow{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(46px,7.4vw,96px);line-height:.96;letter-spacing:-.01em}
+h1 i{font-weight:400;color:var(--cream-2)}
+.lead{margin:26px 0 34px;font-size:18px;color:var(--cream-2);max-width:480px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:34px;margin-top:46px;padding-top:26px;border-top:1px solid rgba(244,231,211,.16);flex-wrap:wrap}
+.facts div{font-size:13.5px;color:var(--cream-2)}
+.facts b{display:block;font-family:var(--serif);font-size:26px;font-weight:500;color:var(--cream)}
+
+.stage{position:relative;aspect-ratio:4/5;border-radius:240px 240px 26px 26px;background:linear-gradient(160deg,var(--wine-3),var(--wine-2) 55%,#2a0709);box-shadow:0 40px 90px -30px rgba(0,0,0,.7),inset 0 0 0 1px rgba(244,231,211,.14);display:grid;place-items:center;overflow:hidden}
+.stage svg{width:78%;height:auto;animation:float 7s ease-in-out infinite}
+.stage:after{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(180deg,transparent,rgba(0,0,0,.35))}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.tag{position:absolute;z-index:2;background:var(--cream);color:var(--wine);font-size:13px;font-weight:600;padding:9px 15px;border-radius:999px;box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}
+.tag.t1{left:16px;top:22%}.tag.t2{right:16px;bottom:16%}
+
+.marq{border-block:1px solid rgba(244,231,211,.14);overflow:hidden;white-space:nowrap;padding:16px 0;font-family:var(--serif);font-size:26px;font-style:italic;color:var(--cream-2)}
+.marq span{display:inline-block;animation:mq 26s linear infinite;padding-right:40px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:92px 0}
+.light{background:var(--paper);color:var(--ink)}
+.light .eyebrow{color:var(--wine-3)}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(36px,5vw,60px);line-height:1.02;margin-bottom:14px}
+.sub{color:#6b4a45;max-width:560px;font-size:17px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid rgba(59,11,14,.25);padding:8px 16px;border-radius:999px;font-size:14px;cursor:pointer;background:transparent;font-family:inherit;color:var(--ink);transition:.2s}
+.chip.on,.chip:hover{background:var(--wine);color:var(--cream);border-color:var(--wine)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(59,11,14,.06);transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -26px rgba(59,11,14,.45)}
+.ph{aspect-ratio:1/1.08;display:grid;place-items:center;position:relative}
+.ph svg{width:46%;height:auto}
+.ph em{position:absolute;left:12px;top:12px;font-style:normal;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.75);color:var(--wine);padding:5px 10px;border-radius:999px}
+.card .in{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-family:var(--serif);font-size:23px;font-weight:600;line-height:1.1}
+.card p{font-size:13.5px;color:#7a5a55;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.price{font-weight:600;font-size:15px}
+.add{background:var(--wine);color:var(--cream);border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:600}
+.add:hover{background:var(--wine-3)}
+.note{margin-top:26px;font-size:13.5px;color:#7a5a55}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px}
+.step{border:1px solid rgba(244,231,211,.16);border-radius:24px;padding:30px 26px;background:linear-gradient(180deg,rgba(244,231,211,.05),transparent)}
+.step b{font-family:var(--serif);font-size:54px;font-weight:400;color:var(--gold);line-height:1;display:block;margin-bottom:16px}
+.step h3{font-family:var(--serif);font-size:27px;font-weight:500;margin-bottom:8px}
+.step p{color:var(--cream-2);font-size:15px}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+.about p{font-size:17px;color:#5d3d39;margin-bottom:16px;max-width:520px}
+.terms{background:#fff;border-radius:26px;padding:34px 30px;box-shadow:0 30px 60px -40px rgba(59,11,14,.5)}
+.terms li{list-style:none;display:flex;gap:14px;padding:15px 0;border-bottom:1px solid rgba(59,11,14,.1);font-size:15.5px}
+.terms li:last-child{border:0}
+.terms i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--wine);color:var(--cream);display:grid;place-items:center;font-style:normal;font-size:13px}
+
+.final{text-align:center;padding:110px 0}
+.final h2{font-size:clamp(42px,6.4vw,82px)}
+.final p{color:var(--cream-2);margin:14px auto 34px;max-width:460px;font-size:17px}
+footer{border-top:1px solid rgba(244,231,211,.14);padding:28px 0 40px;font-size:13px;color:var(--cream-2)}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.stage svg,.marq span{animation:none}}
+@media (max-width:900px){
+  nav{display:none}.hero{padding:44px 0 60px}.hero-grid,.split{grid-template-columns:1fr;gap:38px}
+  .stage{max-width:380px;margin:0 auto;width:100%}.grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .steps{grid-template-columns:1fr}section{padding:64px 0}.facts{gap:22px}.tag.t1{left:12px}.tag.t2{right:12px}
+  .card h3{font-size:20px}.card .in{padding:13px}.row{flex-direction:column;align-items:flex-start;gap:9px}
+}
+</style>
+</head>
+<body>
+<div class="draft">Черновик сайта для <b>ma-shé</b>. Это не официальный сайт бренда: товары и цены здесь условные, в готовой версии будет ваш каталог.</div>
+
+<header><div class="wrap bar">
+  <a class="logo" href="#top">ma-shé</a>
+  <nav><a href="#catalog">Каталог</a><a href="#how">Как заказать</a><a href="#about">О бренде</a><a href="#delivery">Доставка</a></nav>
+  <a class="btn sm" href="https://t.me/mashe_beauty_bot" target="_blank" rel="noopener">Заказать в Telegram</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap hero-grid">
+  <div>
+    <div class="eyebrow rv">Mashe Beauty · Узбекистан</div>
+    <h1 class="rv">Красота <i>в&nbsp;каждой</i> детали</h1>
+    <p class="lead rv">Весь ассортимент ma-shé на одной странице. Выбираете на сайте, заказ оформляется в Telegram за пару касаний.</p>
+    <div class="cta rv">
+      <a class="btn" href="#catalog">Смотреть каталог</a>
+      <a class="btn ghost" href="https://t.me/mashe_beauty_bot" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.2 2.6 10.4c-.8.3-.8 1.4.1 1.6l4.7 1.500 1.800 5.600c.2.7 1.1.9 1.6.4l2.600-2.500 4.600 3.400c.6.4 1.400.1 1.600-.6L22.900 4.500c.2-.9-.6-1.600-1.400-1.300zM9.800 14.400l8-7-6.200 8-.3 3z"/></svg>
+        Открыть бот</a>
+    </div>
+    <div class="facts rv">
+      <div><b>Узбекистан</b>доставка по всей стране</div>
+      <div><b>Telegram</b>заказ и поддержка в боте</div>
+    </div>
+  </div>
+  <div class="stage rv">
+    <span class="tag t1">Новинки</span><span class="tag t2">Заказ в Telegram</span>
+    <svg viewBox="0 0 300 340" fill="none" stroke="#f4e7d3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="112" y="118" width="76" height="170" rx="16" fill="rgba(244,231,211,.08)"/>
+      <rect x="126" y="78" width="48" height="40" rx="7" fill="rgba(201,163,106,.35)"/>
+      <path d="M138 78V58h24v20"/><path d="M124 176h52M124 196h34"/>
+      <rect x="34" y="190" width="62" height="98" rx="14" fill="rgba(244,231,211,.06)"/>
+      <rect x="42" y="168" width="46" height="22" rx="6" fill="rgba(201,163,106,.3)"/>
+      <rect x="208" y="150" width="50" height="138" rx="10" fill="rgba(244,231,211,.06)"/>
+      <path d="M220 150v-34l26-16v50"/><path d="M18 290h264" opacity=".5"/>
+      <circle cx="252" cy="66" r="5" fill="#c9a36a" stroke="none"/><circle cx="60" cy="120" r="3.5" fill="#c9a36a" stroke="none"/>
+    </svg>
+  </div>
+</div></div>
+
+<div class="marq" aria-hidden="true"><span>ma-shé · уход · макияж · подарочные наборы · доставка по Узбекистану · ma-shé · уход · макияж · подарочные наборы · доставка по Узбекистану · </span><span>ma-shé · уход · макияж · подарочные наборы · доставка по Узбекистану · ma-shé · уход · макияж · подарочные наборы · доставка по Узбекистану · </span></div>
+
+<section class="light" id="catalog"><div class="wrap">
+  <div class="head">
+    <div><div class="eyebrow rv">Каталог</div><h2 class="rv">Выберите своё</h2><p class="sub rv">Каждая карточка открывает товар в вашем Telegram-боте, поэтому заказы и оплата остаются там, где вы уже работаете.</p></div>
+    <div class="chips rv" id="chips"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note">В черновике показаны условные позиции. В готовой версии каталог, фото и цены подтягиваются из вашего ассортимента.</p>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="eyebrow rv">Как заказать</div><h2 class="rv">Три шага до покупки</h2>
+  <div class="steps">
+    <div class="step rv"><b>01</b><h3>Выбираете</h3><p>Покупатель находит ma-shé в Google или по ссылке из Instagram и смотрит каталог без установки чего-либо.</p></div>
+    <div class="step rv"><b>02</b><h3>Нажимаете «Заказать»</h3><p>Кнопка открывает ваш бот в Telegram сразу на нужном товаре.</p></div>
+    <div class="step rv"><b>03</b><h3>Получаете</h3><p>Заказ и доставка по Узбекистану идут по вашей привычной схеме.</p></div>
+  </div>
+</div></section>
+
+<section class="light" id="about"><div class="wrap split">
+  <div class="about">
+    <div class="eyebrow rv">О бренде</div><h2 class="rv">История ma-shé</h2>
+    <p class="rv">Здесь будет ваш текст: как появился бренд, что для вас важно и почему вам доверяют. Две-три фразы и фотография команды или продукта.</p>
+    <p class="rv">Страница бренда помогает тем, кто видит ma-shé впервые: у бота нет места для такой истории, а у сайта есть.</p>
+  </div>
+  <ul class="terms rv" id="delivery">
+    <li><i>1</i><span><b>Доставка</b><br>Только по территории Республики Узбекистан.</span></li>
+    <li><i>2</i><span><b>Возвраты</b><br>Не оформляются, поэтому на сайте можно подробно показать каждый товар до покупки.</span></li>
+    <li><i>3</i><span><b>Поддержка</b><br>Вопросы принимаются в Telegram-боте.</span></li>
+  </ul>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2 class="rv">Заказать можно<br><i style="color:var(--cream-2)">прямо сейчас</i></h2>
+  <p class="rv">Откройте бот ma-shé в Telegram, каталог и оформление там.</p>
+  <a class="btn rv" href="https://t.me/mashe_beauty_bot" target="_blank" rel="noopener">Открыть @mashe_beauty_bot</a>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>ma-shé · Mashe Beauty</span><span>Черновик подготовил Жахондор. Не является официальным сайтом бренда.</span></div></footer>
+
+<script>
+const BOT="https://t.me/mashe_beauty_bot";
+const TINT=["#f1dfd3","#ead9c4","#f3d9d6","#e6d7cf","#efe3cf","#f0d5cc","#e9ddd0","#f4e2d6"];
+const ICON={
+ bottle:'<rect x="34" y="40" width="32" height="74" rx="8"/><rect x="41" y="22" width="18" height="18" rx="3"/><path d="M40 68h20"/>',
+ jar:'<rect x="24" y="56" width="52" height="56" rx="10"/><rect x="20" y="40" width="60" height="16" rx="5"/><path d="M36 82h28"/>',
+ tube:'<path d="M36 20h28l6 78H30z"/><rect x="40" y="98" width="20" height="16" rx="3"/>',
+ stick:'<rect x="38" y="60" width="24" height="54" rx="4"/><path d="M42 60V36l16-12v36"/>',
+ box:'<rect x="22" y="48" width="56" height="64" rx="6"/><path d="M22 66h56M50 48v64"/><path d="M50 48c-14-18-26 0-8 0M50 48c14-18 26 0 8 0"/>'
+};
+const ITEMS=[
+ {c:"Уход",n:"Позиция 1",d:"Короткое описание товара в одну строку.",i:"bottle",t:"Новинка"},
+ {c:"Уход",n:"Позиция 2",d:"Состав, объём и для кого подходит.",i:"jar"},
+ {c:"Макияж",n:"Позиция 3",d:"Оттенки и стойкость.",i:"stick",t:"Хит"},
+ {c:"Макияж",n:"Позиция 4",d:"Короткое описание товара в одну строку.",i:"tube"},
+ {c:"Уход",n:"Позиция 5",d:"Состав, объём и для кого подходит.",i:"tube"},
+ {c:"Наборы",n:"Позиция 6",d:"Что входит в набор.",i:"box",t:"В подарок"},
+ {c:"Макияж",n:"Позиция 7",d:"Оттенки и стойкость.",i:"jar"},
+ {c:"Наборы",n:"Позиция 8",d:"Что входит в набор.",i:"box"}
+];
+const grid=document.getElementById("grid"),chips=document.getElementById("chips");
+const cats=["Все",...new Set(ITEMS.map(x=>x.c))];
+function draw(cat){
+  grid.innerHTML=ITEMS.filter(x=>cat==="Все"||x.c===cat).map((x,k)=>`
+  <article class="card rv in"><div class="ph" style="background:${TINT[k%TINT.length]}">${x.t?`<em>${x.t}</em>`:""}
+    <svg viewBox="0 0 100 130" fill="none" stroke="#520f13" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ICON[x.i]}</svg></div>
+    <div class="in"><h3>${x.n}</h3><p>${x.d}</p><div class="row"><span class="price">цена из каталога</span><a class="add" href="${BOT}" target="_blank" rel="noopener">Заказать</a></div></div></article>`).join("");
+}
+chips.innerHTML=cats.map((c,k)=>`<button class="chip${k?"":" on"}" data-c="${c}">${c}</button>`).join("");
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;chips.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));draw(b.dataset.c)});
+draw("Все");
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv:not(.in)").forEach((el,k)=>{el.style.transitionDelay=(k%4)*70+"ms";io.observe(el)});
+</script>
+</body>
+</html>
